@@ -42,7 +42,11 @@ function toRegex(glob: string): RegExp {
 			if (glob[j] === "!" || glob[j] === "^") j++;
 			if (glob[j] === "]") j++;
 			while (j < glob.length && glob[j] !== "]") j++;
-			if (j >= glob.length) return /(?!)/; // an unclosed class matches nothing (as Bun.Glob)
+			if (j >= glob.length) {
+				out += "\\["; // an unclosed `[` is a literal `[` (POSIX glob, and Bun.Glob since 1.4.4)
+				i++;
+				continue;
+			}
 			let body = glob.slice(i + 1, j);
 			const negated = body[0] === "!" || body[0] === "^";
 			if (negated) body = body.slice(1);
