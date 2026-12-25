@@ -100,7 +100,7 @@ typetorch-dev-server remote-claude --users 1,2,56 [--repo <dir>] [--branch <name
                                    [--max-prompts 50] [--no-deploy] [--cli <typetorch cli entry>] [--env-file <path>]
 ```
 
-`typetorch-dev-server --help` prints every option. 0.4.0 (the version on `main`, not on npm yet; npm has 0.3.3) adds
+`typetorch-dev-server --help` prints every option. 0.4.0 adds
 `--deploy-branch`, Apply and the per-dev worktrees of a local session, and the Studio game tools; each is marked
 below.
 
